@@ -1,12 +1,12 @@
+// Joke mechanism: the bus confesses it saw the wave, then piles up small
+// onboard chaos (fogged mirror, ringing stop bell, beeping fare box) until
+// cowardice wins and it reinterprets the wave as stretching — one sentence.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One sentence only, in the bus's own voice: the stop cord, the fare
-// box and the timetable all conspire, and the bus panics into being
-// an express service it was never scheduled to be.
-const excuse =
-  "Sorry, I saw the wave, but the woman in seat three was working my stop cord like a rosary, my fare box had swallowed a folded bill, and I was four minutes late, so I panicked and became an express.";
+const sentence =
+  "Sorry, I saw you waving, but my mirror was fogged by a steamed bun, the stop bell was ringing for a lady with a leaking grocery bag, my fare box kept beeping, and I pretended you were just stretching.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), excuse + "\n", "utf8");
+writeFileSync(join(outDir, "entry.txt"), sentence + "\n", "utf8");
