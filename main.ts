@@ -1,12 +1,12 @@
-// Joke mechanism: the bus confesses it saw the wave, then piles up small
-// onboard chaos (fogged mirror, ringing stop bell, beeping fare box) until
-// cowardice wins and it reinterprets the wave as stretching — one sentence.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// Joke mechanism: the bus confesses in its own voice, "sailed" turns the
+// missed stop into a voyage, and the pigeon collecting an unpaid fare in
+// exact change makes the escape-and-apologise ending pay off the setup.
+const fs = require("node:fs");
+const path = require("node:path");
 
 const sentence =
-  "Sorry, I saw you waving, but my mirror was fogged by a steamed bun, the stop bell was ringing for a lady with a leaking grocery bag, my fare box kept beeping, and I pretended you were just stretching.";
+  "Sorry I sailed right past your stop, but a pigeon on my windscreen was staring me down like I owed it exact change for a fare I never paid, so I kept rolling and hoped an apology counts as payment in full.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), sentence + "\n", "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+fs.mkdirSync(outputDir, { recursive: true });
+fs.writeFileSync(path.join(outputDir, "entry.txt"), sentence + "\n", "utf8");
